@@ -61,7 +61,6 @@ ro.surface_flinger.force_hwc_copy_for_virtual_displays=true
 ro.surface_flinger.supports_background_blur=1
 ro.surface_flinger.use_color_management=true
 ro.surface_flinger.wcg_composition_dataspace=143261696
-ro.apk_verity.mode=2
 persist.sys.use_dithering=0
 persist.sys.ui.hw=1
 persist.sys.binary_xml=true
