@@ -30,7 +30,7 @@
 # specify MF_CHECK, and must come before any filesystems that do specify MF_CHECK
 
 #<src>                                                 <mnt_point>            <type>  <mnt_flags and options>                            <fs_mgr_flags>
-system                                                  /system                erofs   ro                                                   wait,avb=vbmeta_system,logical,first_stage_mount,avb_keys=/avb/q-gsi.avbpubkey:/avb/r-gsi.avbpubkey:/avb/s-gsi.avbpubkey,readahead_size_kb=256
+system                                                  /system                erofs   ro                                                   wait,avb=vbmeta_system,logical,first_stage_mount,readahead_size_kb=256
 system_ext                                              /system_ext            erofs   ro                                                   wait,avb=vbmeta_system,logical,first_stage_mount,readahead_size_kb=256
 product                                                 /product               erofs   ro                                                   wait,avb=vbmeta_system,logical,first_stage_mount,readahead_size_kb=256
 vendor                                                  /vendor                erofs   ro                                                   wait,avb=vbmeta,logical,first_stage_mount,readahead_size_kb=256
