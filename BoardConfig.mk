@@ -204,3 +204,4 @@ include vendor/xiaomi/gauguin/BoardConfigVendor.mk
 
 # MiuiCamera
 -include device/xiaomi/miuicamera-gauguin/BoardConfig.mk
+-include vendor/xiaomi/gauguin-miuicamera/BoardConfig.mk
