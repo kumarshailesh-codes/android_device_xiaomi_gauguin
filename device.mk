@@ -23,9 +23,6 @@ $(call inherit-product, vendor/xiaomi/gauguin/gauguin-vendor.mk)
 $(call inherit-product, hardware/qcom-caf/common/common.mk)
 
 # Overlays
-DEVICE_PACKAGE_OVERLAYS += \
-    $(LOCAL_PATH)/overlay-infinity
-
 PRODUCT_PACKAGES += \
     GauguinApertureOverlay \
     GauguinCarrierConfigOverlay \
@@ -34,7 +31,8 @@ PRODUCT_PACKAGES += \
     GauguinSystemUIOverlay \
     GauguinTelephonyOverlay \
     GauguinLauncherOverlay \
-    GauguinWifiOverlay
+    GauguinWifiOverlay \
+    LineageSdkOverlayGauguin
 
 PRODUCT_PACKAGES += \
     SettingsOverlayM2007J17C \
