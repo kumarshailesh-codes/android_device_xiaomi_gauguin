@@ -45,13 +45,9 @@ persist.device_config.render_minimizing_latency=true
 dalvik.vm.dex2oat-filter=speed
 dalvik.vm.image-dex2oat-filter=speed
 debug.hwui.renderer=skiagl
-debug.sf.enable_gl_backpressure=1
 debug.sf.disable_backpressure=0
 debug.cpurend.enable=1
 ro.surface_flinger.use_smart_90_for_video=true
-ro.surface_flinger.set_idle_timer_ms=100
-ro.surface_flinger.set_touch_timer_ms=200
-ro.surface_flinger.set_display_power_timer_ms=1000
 ro.surface_flinger.max_frame_buffer_acquired_buffers=3
 ro.surface_flinger.has_wide_color_display=true
 ro.surface_flinger.has_HDR_display=true
@@ -60,9 +56,7 @@ ro.surface_flinger.force_hwc_copy_for_virtual_displays=true
 ro.surface_flinger.supports_background_blur=1
 ro.surface_flinger.use_color_management=true
 ro.surface_flinger.wcg_composition_dataspace=143261696
-persist.sys.use_dithering=0
 persist.sys.ui.hw=1
-persist.sys.binary_xml=true
 
 # Ultra-Touch
 touch.device.resample=1
@@ -157,9 +151,6 @@ persist.rmnet.data.enable=true
 # Time
 persist.timed.enable=true
 
-# WiFi
-wifi.interface=wlan0
-
 # Vendor
 ro.vendor.qti.va_aosp.support=1
 
@@ -167,7 +158,6 @@ ro.vendor.qti.va_aosp.support=1
 persist.sys.perf.scroll_opt=true
 persist.sys.perf.scroll_opt.heavy_app=1
 vendor.display.enable_early_wakeup=1
-debug.sf.enable_advanced_sf_phase_offset=1
 debug.renderengine.backend=gles
 
 
@@ -180,11 +170,9 @@ ro.vendor.display.sensortap=1
 # Masterpiece Final Polish
 ro.vendor.fingerprint.cleanup_unused_templates=1
 persist.vendor.fingerprint.ignore_small_template=1
-vendor.audio.offload.track.enable=true
 ro.vendor.qti.sys.fw.m_mem_cap=true
 
 # Full Power Pro Boss Tweak
-sys.use_fifo_ui=1
 ro.config.pinner_size=512
 persist.sys.pinner.enabled=true
 
@@ -212,7 +200,6 @@ ro.infinity.display=1080 x 2400, 120 hz
 
 # Technical Stability Injection (kl.txt fixes)
 persist.vendor.wifi.sap.interface=wlan0
-persist.vendor.wifi.vht80_2g=1
 debug.stagefright.ccodec=1
 ro.media.recorder-max-base-layer-fps=60
 
@@ -223,9 +210,6 @@ persist.sys.fflag.override.settings_wifi_multista=false
 # Release Champion Injections
 ro.surface_flinger.protected_contents=true
 
-# Radio config
-telephony.lteOnCdmaDevice=1
-
 # Enable 5G features and standalone/non-standalone modes
 ro.telephony.5g_capabilities=1
 
@@ -233,14 +217,12 @@ ro.telephony.5g_capabilities=1
 persist.vendor.radio.5g_mode_pref=3
 persist.vendor.radio.5g_num_rdds=2
 persist.vendor.radio.data_con_rgs=1
-persist.vendor.radio.force_on_dc=true
 
 # Enable ENDC (E-UTRAN New Radio Dual Connectivity)
 persist.vendor.radio.enable_endc=true
 
 # Optimize signal strength and physical channel reporting for Sub6
 persist.vendor.radio.anr_matching_on=1
-persist.vendor.radio.sib16_support=1
 persist.vendor.radio.barring_int_chk=1
 
 
