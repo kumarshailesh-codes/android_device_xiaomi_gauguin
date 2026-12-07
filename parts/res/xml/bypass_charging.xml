@@ -5,6 +5,7 @@
         android:title="Motherboard Power Control">
         <ListPreference
             android:key="bypass_charging_mode"
+            android:persistent="false"
             android:title="@string/bypass_charging_mode_title"
             android:summary="@string/bypass_charging_mode_summary"
             android:entries="@array/bypass_charging_mode_entries"

@@ -2,9 +2,10 @@
 <resources>
     <string name="device_settings_app_name">Xiaomi Parts</string>
     <string name="bypass_charging_title">Bypass Charging</string>
-    <string name="bypass_charging_summary">Stop charging battery and power the motherboard directly from the charger</string>
+    <string name="bypass_charging_summary">Pause battery charging while external power is available</string>
+    <string name="bypass_charging_unavailable">Charging control unavailable</string>
     <string name="bypass_charging_mode_title">Bypass Mode</string>
     <string name="bypass_charging_disabled">Disabled</string>
-    <string name="bypass_charging_enabled">Enabled (Bypass Battery)</string>
-    <string name="bypass_charging_mode_summary">Toggle direct motherboard powering</string>
+    <string name="bypass_charging_enabled">Charge pause requested</string>
+    <string name="bypass_charging_mode_summary">Pause or resume battery charging</string>
 </resources>

@@ -1,8 +1,5 @@
 LOCAL_PATH := device/xiaomi/gauguin
 
-# Call the Bcr setup
-$(call inherit-product, vendor/bcr/bcr.mk)
-
 #
 # SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
@@ -455,7 +452,7 @@ PRODUCT_PACKAGES += \
 $(call inherit-product-if-exists, device/xiaomi/miuicamera-gauguin/device.mk)
 
 # Xiaomi Parts (Bypass Charging Setting & Tile)
-PRODUCT_PACKAGES += \n    XiaomiParts
+PRODUCT_PACKAGES += XiaomiParts
 
 # Production optimizations
 PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true

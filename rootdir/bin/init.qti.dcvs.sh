@@ -27,8 +27,7 @@
 # OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
 # IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #
-    for device in /sys/devices/platform/soc
-    do
+    device=/sys/devices/platform/soc
         #Enable mem_latency governor for L3, LLCC, and DDR scaling
         for memlat in $device/*qcom,devfreq-l3/*cpu*-lat/devfreq/*cpu*-lat
         do
@@ -69,8 +68,6 @@
             echo "compute" > $latfloor/governor
             echo 8 > $latfloor/polling_interval
         done
-    done;
-
     if [ -f /sys/devices/soc0/soc_id ]; then
        soc_id=`cat /sys/devices/soc0/soc_id`
     else

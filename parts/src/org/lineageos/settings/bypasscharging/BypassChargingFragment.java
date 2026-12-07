@@ -13,7 +13,19 @@ public class BypassChargingFragment extends PreferenceFragment implements OnPref
         addPreferencesFromResource(R.xml.bypass_charging);
         mBypassModePref = (ListPreference) findPreference("bypass_charging_mode");
         mBypassModePref.setOnPreferenceChangeListener(this);
-        int currentVal = BypassChargingUtils.getBypassMode(getContext() != null ? getContext() : getActivity());
+    }
+    @Override
+    public void onResume() {
+        super.onResume();
+        refresh();
+    }
+    private void refresh() {
+        int currentVal = BypassChargingUtils.readMode();
+        mBypassModePref.setEnabled(currentVal >= 0);
+        if (currentVal < 0) {
+            mBypassModePref.setSummary(R.string.bypass_charging_unavailable);
+            return;
+        }
         mBypassModePref.setValue(String.valueOf(currentVal));
         updateSummary(currentVal);
     }
@@ -21,7 +33,10 @@ public class BypassChargingFragment extends PreferenceFragment implements OnPref
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         if (preference == mBypassModePref) {
             int value = Integer.parseInt((String) newValue);
-            BypassChargingUtils.setBypassMode(getContext() != null ? getContext() : getActivity(), value);
+            if (!BypassChargingUtils.setBypassMode(getActivity(), value)) {
+                refresh();
+                return false;
+            }
             updateSummary(value);
             return true;
         }
