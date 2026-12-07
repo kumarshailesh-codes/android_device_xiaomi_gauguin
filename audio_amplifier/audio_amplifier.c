@@ -44,7 +44,7 @@ typedef struct cspl_amp {
 } cspl_amp_t;
 
 /* Stock calls the RCV amp left and the SPK amp right */
-static cspl_amp_t cspl_amps[] = {
+static const cspl_amp_t amp_defaults[] = {
         {
                 .prefix = "",
                 .cal_r_path = "/mnt/vendor/persist/audio/cs35l41_cal_right.bin",
@@ -55,7 +55,8 @@ static cspl_amp_t cspl_amps[] = {
         },
 };
 
-#define NUM_CSPL_AMPS (sizeof(cspl_amps) / sizeof(cspl_amps[0]))
+#define NUM_CSPL_AMPS (sizeof(amp_defaults) / sizeof(amp_defaults[0]))
+static pthread_mutex_t calibration_lock = PTHREAD_MUTEX_INITIALIZER;
 
 /* The calibration files hold a single native endian 4 byte word */
 static bool read_cal_value(const char* path, uint32_t* value) {
@@ -125,7 +126,7 @@ static bool dsp_booted(struct mixer* mixer, const cspl_amp_t* amp) {
     return mixer_ctl && mixer_ctl_get_value(mixer_ctl, 0) > 0;
 }
 
-static struct mixer* wait_for_cal_mixer(void) {
+static struct mixer* wait_for_cal_mixer(const cspl_amp_t* cspl_amps) {
     for (int i = 0; i < CSPL_RETRIES; i++) {
         struct mixer* mixer = mixer_open(SND_CARD);
 
@@ -164,13 +165,26 @@ static bool write_cal(struct mixer* mixer, cspl_amp_t* amp) {
 }
 
 static void* cspl_calibrate_thread(UNUSED void* arg) {
+    cspl_amp_t cspl_amps[NUM_CSPL_AMPS];
+    bool calibrated = false;
     struct mixer* mixer;
     size_t pending = 0;
 
-    mixer = wait_for_cal_mixer();
+    if (pthread_mutex_trylock(&calibration_lock) != 0) return NULL;
+    memcpy(cspl_amps, amp_defaults, sizeof(cspl_amps));
+    for (size_t i = 0; i < NUM_CSPL_AMPS; i++) {
+        cspl_amp_t* amp = &cspl_amps[i];
+        amp->calibrated = read_cal_value(amp->cal_r_path, &amp->cal_r);
+        calibrated |= amp->calibrated;
+    }
+    if (!calibrated) {
+        ALOGI("%s: Speakers not calibrated, keeping firmware defaults", __func__);
+        goto out;
+    }
+    mixer = wait_for_cal_mixer(cspl_amps);
     if (!mixer) {
         ALOGE("%s: Calibration controls not found", __func__);
-        return NULL;
+        goto out;
     }
 
     for (size_t i = 0; i < NUM_CSPL_AMPS; i++) {
@@ -215,30 +229,21 @@ static void* cspl_calibrate_thread(UNUSED void* arg) {
         }
     }
 
+out:
+    pthread_mutex_unlock(&calibration_lock);
     return NULL;
 }
 
 static int amp_calibrate(UNUSED amplifier_device_t* device, UNUSED void* adev) {
-    bool calibrated = false;
     pthread_attr_t attr;
     pthread_t thread;
     int rc;
 
-    for (size_t i = 0; i < NUM_CSPL_AMPS; i++) {
-        cspl_amp_t* amp = &cspl_amps[i];
-
-        amp->calibrated = read_cal_value(amp->cal_r_path, &amp->cal_r);
-        calibrated |= amp->calibrated;
-    }
-    if (!calibrated) {
-        ALOGI("%s: Speakers not calibrated, keeping firmware defaults", __func__);
-        return 0;
-    }
-
     /* Rebooting the amp DSPs takes a while, don't hold up the audio HAL */
-    pthread_attr_init(&attr);
-    pthread_attr_setdetachstate(&attr, PTHREAD_CREATE_DETACHED);
-    rc = pthread_create(&thread, &attr, cspl_calibrate_thread, NULL);
+    rc = pthread_attr_init(&attr);
+    if (rc) return -rc;
+    rc = pthread_attr_setdetachstate(&attr, PTHREAD_CREATE_DETACHED);
+    if (!rc) rc = pthread_create(&thread, &attr, cspl_calibrate_thread, NULL);
     pthread_attr_destroy(&attr);
     if (rc) {
         ALOGE("%s: Failed to create calibration thread: %s", __func__, strerror(rc));

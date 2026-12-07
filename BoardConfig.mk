@@ -161,8 +161,26 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 # Verified Boot
 BOARD_AVB_ENABLE := true
 
+# Developer builds retain their existing defaults. Fail closed on production builds.
+ifeq ($(TARGET_BUILD_VARIANT),user)
+ifneq ($(WITH_AVB),true)
+$(error Gauguin user builds require WITH_AVB=true)
+endif
+ifeq ($(strip $(AVB_CUSTOM_KEY_PATH)),)
+$(error Set AVB_CUSTOM_KEY_PATH to the production signing key)
+endif
+ifeq ($(strip $(AVB_CUSTOM_RECOVERY_KEY_PATH)),)
+$(error Set AVB_CUSTOM_RECOVERY_KEY_PATH to the production recovery signing key)
+endif
+ifneq ($(findstring /test/data/,$(AVB_CUSTOM_KEY_PATH) $(AVB_CUSTOM_RECOVERY_KEY_PATH)),)
+$(error AVB test keys cannot be used for a Gauguin user build)
+endif
+endif
 
 ifneq (,$(AVB_CUSTOM_KEY_PATH))
+ifeq ($(strip $(AVB_CUSTOM_ALGORITHM)),)
+$(error Set AVB_CUSTOM_ALGORITHM to match AVB_CUSTOM_KEY_PATH)
+endif
 BOARD_AVB_ALGORITHM := $(AVB_CUSTOM_ALGORITHM)
 BOARD_AVB_KEY_PATH := $(AVB_CUSTOM_KEY_PATH)
 else
@@ -179,8 +197,10 @@ BOARD_AVB_VBMETA_SYSTEM_ALGORITHM := $(AVB_CUSTOM_ALGORITHM)
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX := $(PLATFORM_SECURITY_PATCH_TIMESTAMP)
 BOARD_AVB_VBMETA_SYSTEM_ROLLBACK_INDEX_LOCATION := 1
 
-BOARD_AVB_RECOVERY_ALGORITHM := SHA256_RSA4096
-BOARD_AVB_RECOVERY_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
+AVB_CUSTOM_RECOVERY_ALGORITHM ?= SHA256_RSA4096
+AVB_CUSTOM_RECOVERY_KEY_PATH ?= external/avb/test/data/testkey_rsa4096.pem
+BOARD_AVB_RECOVERY_ALGORITHM := $(AVB_CUSTOM_RECOVERY_ALGORITHM)
+BOARD_AVB_RECOVERY_KEY_PATH := $(AVB_CUSTOM_RECOVERY_KEY_PATH)
 BOARD_AVB_RECOVERY_ROLLBACK_INDEX := 1
 BOARD_AVB_RECOVERY_ROLLBACK_INDEX_LOCATION := 1
 

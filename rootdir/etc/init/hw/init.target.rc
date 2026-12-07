@@ -96,11 +96,13 @@ on early-boot
     start vendor.sensors
 
 on boot
-    chmod 0666 /dev/input/event2
-
-    # Bypass charging
+    # Lineage Health uses the standard input suspend control.
     chown system system /sys/class/power_supply/battery/input_suspend
     chmod 0660 /sys/class/power_supply/battery/input_suspend
+
+    # Bypass charging
+    chown system system /sys/class/power_supply/battery/bypass_charging
+    chmod 0660 /sys/class/power_supply/battery/bypass_charging
 
     # Set the default voltage to 5V
     setprop persist.vendor.cp.taper_term_mv 5000
