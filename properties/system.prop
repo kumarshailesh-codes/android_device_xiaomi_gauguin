@@ -44,7 +44,6 @@ persist.device_config.render_minimizing_latency=true
 # Performance & Smoothness (Release Stability Edition)
 dalvik.vm.dex2oat-filter=speed
 dalvik.vm.image-dex2oat-filter=speed
-dalvik.vm.dex2oat-threads=8
 debug.hwui.renderer=skiagl
 debug.sf.enable_gl_backpressure=1
 debug.sf.disable_backpressure=0

@@ -18,7 +18,6 @@ debug.egl.hw=1
 persist.sys.use_dithering=1
 persist.sys.binary_xml=true
 sys.use_fifo_ui=1
-debug.sf.predict_hwc_composition_strategy=1
 
 # Performance & Multitasking
 ro.config.avoid_gfx_accel=false
