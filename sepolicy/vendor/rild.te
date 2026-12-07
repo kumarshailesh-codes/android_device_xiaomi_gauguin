@@ -6,3 +6,7 @@ allow rild vendor_qdisplay_service:service_manager find;
 
 # Allow rild to make binder calls to hal_graphics_composer_default
 binder_call(rild, hal_graphics_composer_default)
+
+# Silence debug and vendor-restricted property probes
+dontaudit rild default_prop:file r_file_perms;
+dontaudit rild vendor_pd_locater_dbg_prop:file r_file_perms;
