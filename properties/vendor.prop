@@ -121,8 +121,8 @@ debug.sf.earlyGl.app.duration=21000000
 # Display (Refresh Rate)
 ro.surface_flinger.use_content_detection_for_refresh_rate=true
 ro.surface_flinger.set_display_power_timer_ms=1000
-ro.surface_flinger.set_idle_timer_ms=100
-ro.surface_flinger.set_touch_timer_ms=200
+ro.surface_flinger.set_idle_timer_ms=800
+ro.surface_flinger.set_touch_timer_ms=600
 vendor.display.idle_time=1100
 
 # Display (Surface Flinger)
@@ -148,10 +148,10 @@ vendor.hw.fm.init=0
 ro.vendor.fm.use_audio_session=true
 
 # Graphics
-debug.sf.hw=1
+debug.sf.hw=0
 debug.sf.auto_latch_unsignaled=0
 debug.sf.enable_gl_backpressure=1
-debug.sf.latch_unsignaled=0
+debug.sf.latch_unsignaled=1
 debug.sf.predict_hwc_composition_strategy=0
 persist.sys.sf.color_mode=0
 persist.sys.sf.color_saturation=1.0
@@ -250,8 +250,8 @@ persist.vendor.wifi.vht80_2g=1
 wifi.interface=wlan0
 ro.boot.wifichip.type=qcom
 
-# Dex2oat thread allocation overrides
-dalvik.vm.dex2oat-cpu-set=4,5,6,7
+# Dex2oat thread allocation overrides (keep off big cores 6-7)
+dalvik.vm.dex2oat-cpu-set=0,1,2,3,4,5
 dalvik.vm.dex2oat-threads=4
-dalvik.vm.image-dex2oat-cpu-set=4,5,6,7
+dalvik.vm.image-dex2oat-cpu-set=0,1,2,3,4,5
 dalvik.vm.image-dex2oat-threads=4

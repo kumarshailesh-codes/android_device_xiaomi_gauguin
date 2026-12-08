@@ -1,1 +1,2 @@
 dontaudit hal_wifi_default persist_vendor_debug_wifi_prop:file r_file_perms;
+dontaudit hal_wifi_default vendor_tombstone_data_file:dir search;
