@@ -6,6 +6,7 @@ persist.vendor.cne.feature=1
 
 # Dalvik
 dalvik.vm.dex2oat64.enabled=true
+dalvik.vm.usap_pool_enabled=true
 
 # Data
 persist.vendor.data.mode=concurrent

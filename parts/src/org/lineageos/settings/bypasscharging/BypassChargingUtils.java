@@ -1,7 +1,9 @@
 package org.lineageos.settings.bypasscharging;
 
+import android.content.ComponentName;
 import android.content.Context;
 import android.preference.PreferenceManager;
+import android.service.quicksettings.TileService;
 import android.util.Log;
 
 import java.io.BufferedReader;
@@ -18,8 +20,11 @@ public final class BypassChargingUtils {
     static int readMode() {
         try (BufferedReader reader = new BufferedReader(new FileReader(NODE))) {
             String value = reader.readLine();
-            if ("1".equals(value)) return 2;
-            if ("0".equals(value)) return 0;
+            if (value != null) {
+                value = value.trim();
+                if ("1".equals(value)) return 2;
+                if ("0".equals(value)) return 0;
+            }
         } catch (IOException | SecurityException e) {
             Log.w(TAG, "Cannot read bypass vote", e);
         }
@@ -40,6 +45,8 @@ public final class BypassChargingUtils {
         if ((mode != 0 && mode != 2) || !writeMode(mode)) return false;
         PreferenceManager.getDefaultSharedPreferences(context).edit()
                 .putString(KEY, String.valueOf(mode)).apply();
+        TileService.requestListeningState(
+                context, new ComponentName(context, BypassChargingTile.class));
         return true;
     }
 

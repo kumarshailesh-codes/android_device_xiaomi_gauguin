@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bypass_active_container">#1E4CAF50</color>
+    <color name="bypass_active_accent">#2E7D32</color>
+    <color name="bypass_charging_container">#1E1976D2</color>
+    <color name="bypass_charging_accent">#1565C0</color>
+    <color name="bypass_idle_container">#1E607D8B</color>
+    <color name="bypass_idle_accent">#546E7A</color>
+    <color name="bypass_error_container">#1ED32F2F</color>
+    <color name="bypass_error_accent">#C62828</color>
+</resources>

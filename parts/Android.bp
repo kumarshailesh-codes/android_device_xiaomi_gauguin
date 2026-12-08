@@ -1,4 +1,4 @@
-// Copyright (C) 2017-2021 The LineageOS Project
+// Copyright (C) 2017-2026 The LineageOS Project
 // SPDX-License-Identifier: Apache-2.0
 
 android_app {
@@ -10,6 +10,9 @@ android_app {
     system_ext_specific: true,
     privileged: true,
     static_libs: [
+        "androidx.core_core",
+        "androidx.preference_preference",
+        "com.google.android.material_material",
         "org.lineageos.settings.resources",
         "SettingsLib",
     ],

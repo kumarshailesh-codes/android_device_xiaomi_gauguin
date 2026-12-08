@@ -41,3 +41,4 @@ allow hal_fingerprint_default vendor_sysfs_spss:file r_file_perms;
 # Silence harmless rootfs and rtc0 warnings
 dontaudit hal_fingerprint_default rootfs:dir read;
 dontaudit hal_fingerprint_default sysfs_rtc:dir search;
+dontaudit init hal_fingerprint_default:process ptrace;

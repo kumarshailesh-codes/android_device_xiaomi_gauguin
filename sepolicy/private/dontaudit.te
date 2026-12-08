@@ -3,3 +3,6 @@ dontaudit untrusted_app_all selinuxfs:file read;
 
 # Silence harmless binder transaction log read warnings during ANR collection
 dontaudit system_server binderfs_logs_transactions:file read;
+
+# Silence harmless BPF gpu work map probe on 4.19 kernel
+dontaudit gpuservice fs_bpf:file getattr;

@@ -135,6 +135,12 @@ on property:vendor.setup.power=1
     write /dev/cpuset/background/cpus 0-5
     write /dev/cpuset/system-background/cpus 0-5
 
+    # UI latency & placement hints for foreground/top-app threads
+    write /dev/cpuctl/top-app/cpu.uclamp.latency_sensitive 1
+    write /dev/cpuctl/top-app/cpu.uclamp.min 10
+    write /dev/stune/top-app/schedtune.prefer_idle 1
+    write /dev/stune/top-app/schedtune.boost 5
+
     # Turn off scheduler boost at the end
     write /proc/sys/kernel/sched_boost 0
 

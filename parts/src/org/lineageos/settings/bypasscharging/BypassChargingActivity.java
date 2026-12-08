@@ -1,12 +1,21 @@
 package org.lineageos.settings.bypasscharging;
-import android.app.Activity;
+
 import android.os.Bundle;
-public class BypassChargingActivity extends Activity {
+
+import com.android.settingslib.collapsingtoolbar.CollapsingToolbarBaseActivity;
+import com.android.settingslib.collapsingtoolbar.R;
+
+public class BypassChargingActivity extends CollapsingToolbarBaseActivity {
+    private static final String TAG = "bypass_charging";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getFragmentManager().beginTransaction().replace(
-                android.R.id.content,
-                new BypassChargingFragment(), "bypass_charging").commit();
+        if (getSupportFragmentManager().findFragmentByTag(TAG) == null) {
+            getSupportFragmentManager()
+                    .beginTransaction()
+                    .replace(R.id.content_frame, new BypassChargingFragment(), TAG)
+                    .commit();
+        }
     }
 }

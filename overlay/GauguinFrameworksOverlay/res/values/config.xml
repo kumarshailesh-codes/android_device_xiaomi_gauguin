@@ -374,12 +374,4 @@
     <!-- Whether WM DisplayContent supports high performance transitions
          (lower-end devices may want to disable) -->
     <bool name="config_deviceSupportsHighPerfTransitions">false</bool>
-    <!-- Files pinned by the Pinner Service --> 
-    <string-array translatable="false" name="config_pinnerServiceFiles"> 
-        <item>"/system/framework/framework.jar"</item> 
-        <item>"/system/framework/services.jar"</item> 
-        <item>"/system/framework/arm64/boot.oat"</item> 
-        <item>"/system/framework/arm64/boot-core-libart.oat"</item> 
-        <item>"/system/bin/surfaceflinger"</item> 
-    </string-array>
 </resources>
