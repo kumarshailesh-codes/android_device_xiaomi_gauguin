@@ -43,7 +43,7 @@
       "Name": "CPULittleClusterDownRateLimit",
       "Path": "/sys/devices/system/cpu/cpu0/cpufreq/schedutil/down_rate_limit_us",
       "Values": [
-        "20000",
+        "8000",
         "2000"
       ],
       "ResetOnInit": true
@@ -397,7 +397,7 @@
       "PowerHint": "INTERACTIVE",
       "Node": "CPULittleClusterDownRateLimit",
       "Duration": 0,
-      "Value": "20000"
+      "Value": "8000"
     },
     {
       "PowerHint": "INTERACTION",
