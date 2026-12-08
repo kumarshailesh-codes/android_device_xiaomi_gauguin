@@ -87,7 +87,7 @@ on property:vendor.setup.power=1
     # Setting b.L scheduler parameters
     # default sched up and down migrate values are 95 and 85
     write /proc/sys/kernel/sched_downmigrate 65
-    write /proc/sys/kernel/sched_upmigrate 71
+    write /proc/sys/kernel/sched_upmigrate 80
 
     # default sched up and down migrate values are 100 and 95
     write /proc/sys/kernel/sched_group_downmigrate 85
