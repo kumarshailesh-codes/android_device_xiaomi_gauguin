@@ -121,7 +121,7 @@
 
     <!-- Ultra-Efficiency Doze Tweaks -->
     <fraction name="config_screenAutoBrightnessDozeFactor">100%</fraction>
-    <bool name="config_dozeAlwaysOnDisplayAvailable">true</bool>
+    <bool name="config_dozeAlwaysOnDisplayAvailable">false</bool>
     <bool name="config_displayBlanksAfterDoze">true</bool>
 
     <!-- Stability requirements in milliseconds for accepting a new brightness level.  This is used

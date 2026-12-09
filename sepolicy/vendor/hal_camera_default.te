@@ -30,3 +30,9 @@ allow hal_camera_default proc_stat:file r_file_perms;
 
 # Camera HAL wants to search on /mnt/vendor
 allow hal_camera_default mnt_vendor_file:dir search;
+
+# Silence harmless system property and process self-inspection probes
+allow hal_camera_default self:process ptrace;
+dontaudit hal_camera_default aac_drc_prop:file r_file_perms;
+dontaudit hal_camera_default ab_update_gki_prop:file r_file_perms;
+dontaudit hal_camera_default adaptive_haptics_prop:file r_file_perms;

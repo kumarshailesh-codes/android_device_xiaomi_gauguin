@@ -1,10 +1,6 @@
 # Global model
 bluetooth.device.default_name=Mi 10T Lite 5G
 ro.boot.product.vendor.sku=nfc
-ro.product.brand=Xiaomi
-ro.product.device=gauguin
-ro.product.model=M2007J17G
-ro.product.name=gauguin_global
 ro.product.odm.marketname=Mi 10T Lite 5G
 ro.product.odm.cert=M2007J17G
 ro.product.mod_device=gauguin_global
@@ -18,15 +14,12 @@ ro.product.vendor_dlkm.brand=Xiaomi
 ro.product.vendor_dlkm.device=gauguin
 ro.product.vendor_dlkm.model=M2007J17G
 ro.product.vendor_dlkm.name=gauguin_global
-ro.product.vendor_dlkm.marketname=Mi 10T Lite 5G
-ro.product.vendor_dlkm.cert=M2007J17G
 ro.vendor_dlkm.build.fingerprint=Xiaomi/gauguin_global/gauguin:12/RKQ1.200826.002/V14.0.2.0.SJSMIXM:user/release-keys
 ro.product.odm.brand=Xiaomi
 ro.product.odm.device=gauguin
 ro.product.odm.model=M2007J17G
 ro.product.odm.name=gauguin_global
 vendor.usb.product_string=Mi 10T Lite 5G
-ro.product.marketname=Mi 10T Lite 5G
 ro.product.cert=M2007J17G
 ro.system.build.fingerprint=Xiaomi/gauguin_global/gauguin:12/RKQ1.200826.002/V14.0.2.0.SJSMIXM:user/release-keys
 ro.product.build.fingerprint=Xiaomi/gauguin_global/gauguin:12/RKQ1.200826.002/V14.0.2.0.SJSMIXM:user/release-keys

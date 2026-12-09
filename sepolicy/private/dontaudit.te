@@ -6,3 +6,6 @@ dontaudit system_server binderfs_logs_transactions:file read;
 
 # Silence harmless BPF gpu work map probe on 4.19 kernel
 dontaudit gpuservice fs_bpf:file getattr;
+
+# Silence harmless metadata dir probe by privileged apps
+dontaudit priv_app metadata_file:dir r_dir_perms;

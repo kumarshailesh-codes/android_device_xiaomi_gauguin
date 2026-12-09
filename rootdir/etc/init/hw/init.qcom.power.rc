@@ -103,10 +103,10 @@ on property:vendor.setup.power=1
     write /sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq 576000
     write /sys/devices/system/cpu/cpu6/cpufreq/scaling_governor schedutil
     write /sys/devices/system/cpu/cpu6/cpufreq/schedutil/hispeed_freq 1248000
-    write /sys/devices/system/cpu/cpu6/cpufreq/scaling_min_freq 652800
+    write /sys/devices/system/cpu/cpu6/cpufreq/scaling_min_freq 787200
 
     # colocation v3 settings
-    write /sys/devices/system/cpu/cpufreq/policy0/schedutil/rtg_boost_freq 740000
+    write /sys/devices/system/cpu/cpufreq/policy0/schedutil/rtg_boost_freq 768000
     write /sys/devices/system/cpu/cpufreq/policy6/schedutil/rtg_boost_freq 0
     write /proc/sys/kernel/sched_min_task_util_for_boost 51
 
