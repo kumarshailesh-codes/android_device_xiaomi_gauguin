@@ -1,0 +1,13 @@
+android_app_import {
+    name: "PhotonGallery",
+    apk: "PhotonGallery.apk",
+    presigned: true,
+    product_specific: true,
+    dex_preopt: {
+        enabled: false,
+    },
+    overrides: [
+        "Gallery2",
+        "Glimpse",
+    ],
+}
