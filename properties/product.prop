@@ -8,9 +8,6 @@ audio.sys.offload.pstimeout.secs=3
 audio.sys.routing.latency=0
 ro.af.client_heap_size_kbyte=7168
 
-# eBPF
-ro.bpf.kver_override=5.10.256
-
 # eFootball 2026 Gaming & Graphics Acceleration
 debug.game.profile.jp.konami.pesam=2
 persist.sys.game.perf.jp.konami.pesam=1
