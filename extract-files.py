@@ -80,6 +80,29 @@ blob_fixups: blob_fixups_user_type = {
         .sig_replace('02 20 80 52 19 6B 41 29', '02 00 82 52 19 6B 41 29')
         .sig_replace('02 20 80 52 BF 03 1F F8', '02 00 82 52 BF 03 1F F8')
         .sig_replace('02 20 80 52 0D 07 18 12', '02 00 82 52 0D 07 18 12'),
+    'vendor/lib64/hw/com.qti.chi.override.so': blob_fixup()
+        # Disable VideoEIS v2/v3 checks, bypass EISV3 in DefaultMatchingUsecase,
+        # and map 1080p60 (0x803c) and 4K30 (0xf010) to 0x8004 video pipeline
+        .sig_replace(
+            '00 00 00 00 48 01 00 B0 08 31 43 F9 08 01 40 B9',
+            '00 00 00 00 E0 03 1F 2A C0 03 5F D6 08 01 40 B9',
+        )
+        .sig_replace(
+            '00 00 00 00 48 01 00 B0 08 35 43 F9 08 01 40 B9',
+            '00 00 00 00 E0 03 1F 2A C0 03 5F D6 08 01 40 B9',
+        )
+        .sig_replace(
+            '88 D8 00 36 A8 12 40 B9 C9 00 90 52',
+            '88 D8 00 36 A8 13 00 14 C9 00 90 52',
+        )
+        .sig_replace(
+            'AB 83 1F F8 08 00 40 B9 BF 83 1C F8',
+            'AB 83 1F F8 D5 01 00 14 BF 83 1C F8',
+        )
+        .sig_replace(
+            '9C 3B 43 F9 EE 30 00 34 DF 09 00 71 81 00 00 54 8B 00 90 52 08 01 0B 2A 08 13 00 B9 6D 00 90 12 0C 01 0D 0B 9F 2D 00 71 C8 2F 00 54 2E 00 80 52 2F 40 81 52 D0 21 CC 1A 1F 02 0F 6A 20 2F 00 54 BF BE 21 71 F5 DF 81 52 60 83 55 7A 7B 01 80 52 F1 01 80 52 2A 82 9B 1A 5A 1E 00 B4 82 00 90 52 1F 01 02 6B E1 1D 00 54 4B 03 40 B9 7F 05 00 71 81 1D 00 54 83 02 40 39 E3 17 18 37',
+            '9C 3B 43 F9 87 01 00 14 05 13 40 B9 87 00 90 52 BF 00 07 6B 40 01 00 54 A7 01 90 52 BF 00 07 6B E0 00 00 54 E7 01 90 52 BF 00 07 6B 80 00 00 54 87 00 9E 52 BF 00 07 6B 41 00 00 54 1F 13 00 B9 08 03 40 B9 1D FE FF 17 60 83 55 7A 7B 01 80 52 A8 12 40 B9 89 07 90 52 1F 01 09 6B 80 00 00 54 09 02 9E 52 1F 01 09 6B 61 00 00 54 88 00 90 52 A8 12 00 B9 50 EC FF 17 E3 17 18 37',
+        ),
     'vendor/lib64/libwvhidl.so': blob_fixup()
         .add_needed('libcrypto_shim.so'),
     'vendor/lib64/libdpps.so': blob_fixup()
