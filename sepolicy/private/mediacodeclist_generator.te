@@ -1,2 +1,0 @@
-# Allow mediacodeclist_generator to read vendor.sys.media.target.version
-get_prop(mediacodeclist_generator, vendor_sys_video_prop)

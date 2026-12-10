@@ -112,7 +112,7 @@ sync_repo "vendor/xiaomi/gauguin" \
 
 sync_repo "device/xiaomi/miuicamera-gauguin" \
     "https://github.com/kumarshailesh-codes/android_device_xiaomi_miuicamera-gauguin.git" \
-    "miuicamera-fixes" 0
+    "axionos" 0
 
 sync_repo "vendor/xiaomi/miuicamera-gauguin" \
     "https://github.com/kumarshailesh-codes/android_vendor_xiaomi_miuicamera-gauguin.git" \
