@@ -130,9 +130,6 @@ sync_repo "hardware/qcom-caf/sm8250/audio" \
     "https://github.com/xiaomi-sm7225-devs/android_hardware_qcom_audio.git" \
     "lineage-23.2-caf-sm8250" 0 1
 
-sync_repo "vendor/bcr" \
-    "https://github.com/Chaitanyakm/vendor_bcr.git" \
-    "main" 0
 
 log "All AxionOS gauguin dependencies are ready."
 

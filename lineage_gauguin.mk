@@ -56,7 +56,6 @@ TARGET_SUPPORTS_QUICK_TAP := true
 MAX_EGL_CACHE_KEY_SIZE := 12*1024
 MAX_EGL_CACHE_SIZE := 2048*1024
 
-$(call inherit-product, vendor/bcr/bcr.mk)
 
 # Gallery
 PRODUCT_PACKAGES += \
