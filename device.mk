@@ -468,7 +468,6 @@ PRODUCT_PACKAGES += \
 
 # MistOS OTA overlay
 PRODUCT_PACKAGES += \
-    UpdaterResGauguininfinity
 # MiuiCamera
 $(call inherit-product-if-exists, device/xiaomi/miuicamera-gauguin/device.mk)
 
