@@ -1,0 +1,2 @@
+# Allow health HAL to read SoC name property
+get_prop(hal_health_default, vendor_soc_name_prop)

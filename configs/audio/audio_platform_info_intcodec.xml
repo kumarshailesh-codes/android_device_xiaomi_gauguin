@@ -42,6 +42,8 @@
         <usecase name="USECASE_AUDIO_PLAYBACK_OFFLOAD6" type="out" id="26"/>
         <usecase name="USECASE_AUDIO_PLAYBACK_OFFLOAD7" type="out" id="27"/>
         <usecase name="USECASE_AUDIO_PLAYBACK_OFFLOAD8" type="out" id="28"/>
+        <usecase name="USECASE_AUDIO_ULTRASOUND_RX" type="out" id="30"/>
+        <usecase name="USECASE_AUDIO_ULTRASOUND_TX" type="in" id="39"/>
         <usecase name="USECASE_VOICEMMODE1_CALL" type="in" id="2"/>
         <usecase name="USECASE_VOICEMMODE1_CALL" type="out" id="2"/>
         <usecase name="USECASE_VOICEMMODE2_CALL" type="in" id="15"/>
@@ -129,6 +131,11 @@
         <device name="SND_DEVICE_OUT_USB_HEADSET_KARA" acdb_id="10020"/>
         <device name="SND_DEVICE_OUT_HEADPHONES_HIFI" acdb_id="10026"/>
         <device name="SND_DEVICE_OUT_HEADPHONES_44_1_HIFI" acdb_id="10026"/>
+        <device name="SND_DEVICE_IN_CAMCORDER_MIC" acdb_id="4"/>
+        <device name="SND_DEVICE_OUT_SPEAKER_AND_BT_SCO" acdb_id="14"/>
+        <device name="SND_DEVICE_OUT_SPEAKER_AND_BT_SCO_WB" acdb_id="14"/>
+        <device name="SND_DEVICE_OUT_SPEAKER_AND_BT_SCO_SWB" acdb_id="14"/>
+        <device name="SND_DEVICE_OUT_ULTRASOUND" acdb_id="7"/>
     </acdb_ids>
     <backend_names>
         <device name="SND_DEVICE_OUT_HEADPHONES" backend="headphones" interface="RX_CDC_DMA_RX_0"/>

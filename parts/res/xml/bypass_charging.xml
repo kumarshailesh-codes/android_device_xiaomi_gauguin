@@ -1,18 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
+<androidx.preference.PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
-    <PreferenceCategory
-        android:key="bypass_charging_category"
-        android:title="Motherboard Power Control">
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="bypass_header"
+        android:layout="@layout/bypass_charging_header"
+        android:selectable="false" />
 
-        <ListPreference
-            android:key="bypass_charging_mode"
-            android:title="@string/bypass_charging_mode_title"
-            android:summary="@string/bypass_charging_mode_summary"
-            android:entries="@array/bypass_charging_mode_entries"
-            android:entryValues="@array/bypass_charging_mode_values"
-            android:defaultValue="0" />
+    <com.android.settingslib.widget.MainSwitchPreference
+        android:key="bypass_charging_switch"
+        android:title="@string/bypass_switch_title"
+        android:summary="@string/bypass_switch_summary" />
 
-    </PreferenceCategory>
+    <androidx.preference.PreferenceCategory
+        android:key="bypass_details_category"
+        android:title="@string/bypass_details_category">
 
-</PreferenceScreen>
+        <androidx.preference.Preference
+            android:key="bypass_power_path"
+            android:icon="@drawable/ic_bypass_power_path"
+            android:title="@string/bypass_path_title"
+            android:selectable="false" />
+
+        <androidx.preference.Preference
+            android:key="bypass_thermal_info"
+            android:icon="@drawable/ic_bypass_thermal"
+            android:title="@string/bypass_thermal_title"
+            android:selectable="false" />
+    </androidx.preference.PreferenceCategory>
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="bypass_footer"
+        android:title="@string/bypass_charging_footer"
+        android:selectable="false" />
+
+</androidx.preference.PreferenceScreen>

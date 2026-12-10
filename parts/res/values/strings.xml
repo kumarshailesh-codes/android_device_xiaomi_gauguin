@@ -2,9 +2,35 @@
 <resources>
     <string name="device_settings_app_name">Xiaomi Parts</string>
     <string name="bypass_charging_title">Bypass Charging</string>
-    <string name="bypass_charging_summary">Stop charging battery and power the motherboard directly from the charger</string>
+    <string name="bypass_charging_summary">Power the device directly from charger without charging the battery</string>
+    <string name="bypass_charging_unavailable">Charging control unavailable</string>
     <string name="bypass_charging_mode_title">Bypass Mode</string>
     <string name="bypass_charging_disabled">Disabled</string>
-    <string name="bypass_charging_enabled">Enabled (Bypass Battery)</string>
-    <string name="bypass_charging_mode_summary">Toggle direct motherboard powering</string>
+    <string name="bypass_charging_enabled">Bypass active</string>
+    <string name="bypass_charging_mode_summary">Pause or resume battery charging</string>
+
+    <string name="bypass_switch_title">Use Bypass Charging</string>
+    <string name="bypass_switch_summary">Route external power straight to the system rail</string>
+    <string name="bypass_header_subtitle">Hardware PMIC + Charge Pump Isolation</string>
+    <string name="bypass_status_active">BYPASS ACTIVE</string>
+    <string name="bypass_status_charging">CHARGING</string>
+    <string name="bypass_status_idle">ON BATTERY</string>
+    <string name="bypass_status_unavailable">UNAVAILABLE</string>
+
+    <string name="bypass_metric_current_label">Battery Current</string>
+    <string name="bypass_metric_temp_label">Temperature</string>
+    <string name="bypass_metric_voltage_label">Voltage</string>
+    <string name="bypass_source_ac">AC Fast Charger</string>
+    <string name="bypass_source_usb">USB Power</string>
+    <string name="bypass_source_unplugged">Unplugged</string>
+
+    <string name="bypass_details_category">Power Path &amp; Protection</string>
+    <string name="bypass_path_title">Active Power Path</string>
+    <string name="bypass_path_direct">Direct System Rail (PM7250B + SMB1398 Halted)</string>
+    <string name="bypass_path_normal">Standard Battery Charge Path</string>
+    <string name="bypass_path_battery">Battery Discharging (No External Power)</string>
+    <string name="bypass_thermal_title">Thermal &amp; Battery Health</string>
+    <string name="bypass_thermal_bypass_desc">Charge pump &amp; buck disabled; prevents heat buildup during gaming</string>
+    <string name="bypass_thermal_normal_desc">Normal charging active; enable Bypass before long gaming sessions</string>
+    <string name="bypass_charging_footer">When enabled while connected to a charger, both main charging (PM7250B) and charge pump (SMB1398) shut down so power feeds the motherboard directly without raising battery %.</string>
 </resources>

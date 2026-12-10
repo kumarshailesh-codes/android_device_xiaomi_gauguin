@@ -4,8 +4,6 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <!-- Flag indicating whether we should enable the automatic display white-balance. -->
-    <bool name="config_displayWhiteBalanceAvailable">false</bool>
     <!-- Enables or disables haptic effect when the text insertion/selection handle is moved
          manually by the user. Off by default, since the expected haptic feedback may not be
          available on some devices. -->
@@ -123,7 +121,7 @@
 
     <!-- Ultra-Efficiency Doze Tweaks -->
     <fraction name="config_screenAutoBrightnessDozeFactor">100%</fraction>
-    <bool name="config_dozeAlwaysOnDisplayAvailable">true</bool>
+    <bool name="config_dozeAlwaysOnDisplayAvailable">false</bool>
     <bool name="config_displayBlanksAfterDoze">true</bool>
 
     <!-- Stability requirements in milliseconds for accepting a new brightness level.  This is used
@@ -325,7 +323,7 @@
 
          @see https://www.w3.org/TR/SVG/paths.html#PathData
          -->
-    <string name="config_mainBuiltInDisplayCutout">M 0,0 H -32 V 91 H 32 V 0 H 0 Z</string>
+    <string name="config_mainBuiltInDisplayCutout">M 0,0 H -32 V 114 H 32 V 0 H 0 Z</string>
 
     <!-- Whether the Unprocessed audio source supports the required frequency range and level -->
     <bool name="config_supportAudioSourceUnprocessed">true</bool>
@@ -376,12 +374,4 @@
     <!-- Whether WM DisplayContent supports high performance transitions
          (lower-end devices may want to disable) -->
     <bool name="config_deviceSupportsHighPerfTransitions">false</bool>
-    <!-- Files pinned by the Pinner Service --> 
-    <string-array translatable="false" name="config_pinnerServiceFiles"> 
-        <item>"/system/framework/framework.jar"</item> 
-        <item>"/system/framework/services.jar"</item> 
-        <item>"/system/framework/arm64/boot.oat"</item> 
-        <item>"/system/framework/arm64/boot-core-libart.oat"</item> 
-        <item>"/system/bin/surfaceflinger"</item> 
-    </string-array>
 </resources>

@@ -4,6 +4,7 @@ aaudio.mmap_exclusive_policy=2
 aaudio.hw_burst_min_usec=2000
 
 # Audio
+af.fast_track_multiplier=1
 persist.vendor.audio.ambisonic.auto.profile=false
 persist.vendor.audio.ambisonic.capture=false
 persist.vendor.audio.apptype.multirec.enabled=false
@@ -19,8 +20,6 @@ persist.vendor.audio.ring.filter.mask=0
 persist.vendor.audio.spv3.enable=true
 persist.vendor.audio.voicecall.speaker.stereo=true
 ro.config.media_vol_default=8
-ro.config.media_vol_steps=25
-ro.config.vc_call_vol_steps=11
 ro.vendor.audio.sdk.fluencetype=fluence
 ro.vendor.audio.sdk.ssr=false
 vendor.audio_hal.in_period_size=144
@@ -118,23 +117,27 @@ debug.sf.early.sf.duration=16000000
 debug.sf.early.app.duration=16500000
 debug.sf.earlyGl.sf.duration=13500000
 debug.sf.earlyGl.app.duration=21000000
+debug.sf.late.sf.duration.120=6500000
+debug.sf.late.app.duration.120=8333333
+debug.sf.early.sf.duration.120=8333333
+debug.sf.early.app.duration.120=8333333
+debug.sf.earlyGl.sf.duration.120=8333333
+debug.sf.earlyGl.app.duration.120=10500000
+debug.sf.late.sf.duration.90=8000000
+debug.sf.late.app.duration.90=11111111
+debug.sf.early.sf.duration.90=11111111
+debug.sf.early.app.duration.90=11111111
+debug.sf.earlyGl.sf.duration.90=11111111
+debug.sf.earlyGl.app.duration.90=13500000
 
 # Display (Refresh Rate)
 ro.surface_flinger.use_content_detection_for_refresh_rate=true
 ro.surface_flinger.set_display_power_timer_ms=1000
-ro.surface_flinger.set_idle_timer_ms=100
-ro.surface_flinger.set_touch_timer_ms=200
+ro.surface_flinger.set_idle_timer_ms=1500
+ro.surface_flinger.set_touch_timer_ms=1000
 vendor.display.idle_time=1100
 
 # Display (Surface Flinger)
-ro.surface_flinger.blur_disabled_by_default=true
-ro.surface_flinger.force_hwc_copy_for_virtual_displays=true
-ro.surface_flinger.has_wide_color_display=true
-ro.surface_flinger.has_HDR_display=true
-ro.surface_flinger.protected_contents=true
-ro.surface_flinger.supports_background_blur=1
-ro.surface_flinger.use_color_management=true
-ro.surface_flinger.wcg_composition_dataspace=143261696
 
 # DPM
 persist.vendor.dpm.feature=1
@@ -158,9 +161,9 @@ ro.vendor.fm.use_audio_session=true
 
 # Graphics
 debug.sf.hw=0
-debug.sf.auto_latch_unsignaled=0
+debug.sf.auto_latch_unsignaled=1
 debug.sf.enable_gl_backpressure=1
-debug.sf.latch_unsignaled=1
+debug.sf.latch_unsignaled=0
 debug.sf.predict_hwc_composition_strategy=0
 persist.sys.sf.color_mode=0
 persist.sys.sf.color_saturation=1.0
@@ -168,7 +171,7 @@ persist.sys.sf.native_mode=2
 ro.opengles.version=196610
 ro.hardware.egl=adreno
 ro.hardware.vulkan=adreno
-vendor.gralloc.disable_ubwc=1
+vendor.gralloc.disable_ubwc=0
 
 # Incremental FS
 ro.incremental.enable=true
@@ -179,8 +182,9 @@ ro.hardware.keystore_desede=true
 # Media
 debug.stagefright.c2inputsurface=-1
 vendor.media.target.version=3
-ro.vendor.media.video.vpp.support=true
-vendor.media.omx=0
+
+# USB (Device as Webcam Color Calibration)
+ro.usb.uvc.disable_video_encode_flag=true
 
 # Netflix
 ro.netflix.bsp_rev=Q7250-19133-1
@@ -197,7 +201,6 @@ persist.rcs.supported=0
 # RIL
 persist.radio.multisim.config=dsds
 persist.vendor.radio.apm_sim_not_pwdn=1
-persist.vendor.radio.atfwd.start=true
 persist.vendor.radio.cdma_cap=true
 persist.vendor.radio.custom_ecc=1
 persist.vendor.radio.data_con_rprt=1
@@ -221,8 +224,6 @@ ro.telephony.default_cdma_sub=0
 ro.telephony.call_ring.multiple=false
 ro.vendor.radio.5g=3
 telephony.lteOnCdmaDevice=1
-persist.vendor.radio.custom_channels=true
-ro.telephony.default_network=33
 
 # Sensor
 persist.vendor.sensors.debug.ssc_qmi_debug=false
@@ -248,22 +249,21 @@ vendor.usb.diag.func.name=diag
 vendor.usb.use_ffs_mtp=1
 vendor.usb.use_gadget_hal=1
 
-# Verity
-ro.apk_verity.mode=2
-
 # WiFi
 wifi.aware.interface=wifi-aware0
-persist.vendor.softap.vht80=1
-persist.vendor.wifi.dynamic_energy_window=1
-persist.vendor.wifi.vht80_2g=1
-wifi.interface=wlan0
-ro.boot.wifichip.type=qcom
 
 # Zygote
 zygote.critical_window.minute=10
+persist.vendor.softap.vht80=1
+persist.vendor.wifi.dynamic_energy_window=1
+persist.vendor.wifi.vht80_2g=1
 
-# Dex2oat thread allocation overrides
-dalvik.vm.dex2oat-cpu-set=6,7
-dalvik.vm.dex2oat-threads=2
-dalvik.vm.image-dex2oat-cpu-set=6,7
-dalvik.vm.image-dex2oat-threads=2
+# Wi-Fi HAL Configurations
+wifi.interface=wlan0
+ro.boot.wifichip.type=qcom
+
+# Dex2oat thread allocation overrides (keep off big cores 6-7)
+dalvik.vm.dex2oat-cpu-set=0,1,2,3,4,5
+dalvik.vm.dex2oat-threads=4
+dalvik.vm.image-dex2oat-cpu-set=0,1,2,3,4,5
+dalvik.vm.image-dex2oat-threads=4

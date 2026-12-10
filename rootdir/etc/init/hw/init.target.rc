@@ -32,13 +32,6 @@ on early-init
     write /proc/sys/kernel/sched_boost 1
 
 on init
-# SVP custom group nodes initialization and permissions fix
-    mkdir /dev/stune/svp
-    chown system system /dev/stune/svp
-    chown system system /dev/stune/svp/tasks
-    chown system system /dev/stune/svp/schedtune.boost
-    chmod 0664 /dev/stune/svp/tasks
-    chmod 0664 /dev/stune/svp/schedtune.boost
     # SchedTune
     write /dev/stune/foreground/schedtune.sched_boost_no_override 1
     write /dev/stune/top-app/schedtune.sched_boost_no_override 1
@@ -50,10 +43,9 @@ on init
 
     # Boot time fs tuning
     write /sys/block/sda/queue/iostats 0
-    write /sys/block/sda/queue/scheduler bfq
-    write /sys/block/sda/queue/iosched/group_idle 0
-    write /sys/block/sda/queue/iosched/slice_idle 0
-    write /sys/block/sda/queue/nr_requests 256
+    write /sys/block/sda/queue/scheduler noop
+    write /sys/block/sda/queue/read_ahead_kb 128
+    write /sys/block/sda/queue/nr_requests 128
 
     #Moving to init as this is needed for qseecomd
     wait /dev/block/platform/soc/${ro.boot.bootdevice}
@@ -103,11 +95,13 @@ on early-boot
     start vendor.sensors
 
 on boot
-    chmod 0666 /dev/input/event2
-
-    # Bypass charging
+    # Lineage Health uses the standard input suspend control.
     chown system system /sys/class/power_supply/battery/input_suspend
     chmod 0660 /sys/class/power_supply/battery/input_suspend
+
+    # Bypass charging
+    chown system system /sys/class/power_supply/battery/bypass_charging
+    chmod 0660 /sys/class/power_supply/battery/bypass_charging
 
     # Set the default voltage to 5V
     setprop persist.vendor.cp.taper_term_mv 5000
@@ -135,6 +129,7 @@ on property:sys.boot_completed=1
     setprop vendor.setup.power 1
 
     # Runtime fs tuning
+    write /sys/block/sda/queue/read_ahead_kb 128
     write /sys/block/sda/queue/nr_requests 128
     write /sys/block/sda/queue/iostats 1
 
@@ -182,7 +177,7 @@ service secureelement-hal_1_2 /vendor/bin/hw/vendor.qti.secure_element@1.2-servi
     group system
     disabled
 
-service vendor.nfc_hal_service /vendor/bin/hw/android.hardware.nfc-service.nxp
+service vendor.nfc_hal_service /vendor/bin/hw/android.hardware.nfc2-service.nxp
     override
     class early_hal
     user nfc
@@ -227,3 +222,22 @@ on property:vendor.camera.bokeh.disable=1
 
 on property:vendor.camera.bokeh.disable=0
     setprop persist.vendor.camera.bokeh.disable 0
+
+# USB UVC (Device as Webcam Bandwidth Scaling)
+on property:sys.boot_completed=1 && property:vendor.usb.uvc.function.init=1 && property:vendor.usb.uvc.payload_transfer_size=*
+    write /config/usb_gadget/g1/functions/uvc.0/streaming_maxpacket ${vendor.usb.uvc.payload_transfer_size}
+
+on property:vendor.usb.current_speed=low-speed
+    setprop vendor.usb.uvc.payload_transfer_size 1024
+
+on property:vendor.usb.current_speed=full-speed
+    setprop vendor.usb.uvc.payload_transfer_size 1024
+
+on property:vendor.usb.current_speed=high-speed
+    setprop vendor.usb.uvc.payload_transfer_size 1024
+
+on property:vendor.usb.current_speed=super-speed
+    setprop vendor.usb.uvc.payload_transfer_size 3072
+
+on property:vendor.usb.current_speed=super-speed-plus
+    setprop vendor.usb.uvc.payload_transfer_size 3072

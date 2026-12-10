@@ -4,5 +4,11 @@ allow hal_power_default sysfs_touchpanel:file rw_file_perms;
 # To do powerhint on nodes defined in powerhint.json
 allow hal_power_default vendor_latency_device:chr_file rw_file_perms;
 
-# Dontaudit finding hal_thermal_service (violated by core neverallow)
-dontaudit hal_power_default hal_thermal_service:service_manager find;
+# ADPF task uclamp / HintSession support
+typeattribute hal_power_default mlstrustedsubject;
+allow hal_power_default cgroup:file r_file_perms;
+allow hal_power_default self:capability sys_nice;
+allow hal_power_default appdomain:process { getsched setsched };
+allow hal_power_default surfaceflinger:process setsched;
+allow hal_power_default hal_graphics_composer_default:process setsched;
+allow hal_power_default system_server:process setsched;

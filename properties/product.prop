@@ -9,12 +9,11 @@ audio.sys.routing.latency=0
 ro.af.client_heap_size_kbyte=7168
 
 # eBPF
-ro.bpf.kver_override=5.10.258
+ro.bpf.kver_override=5.10.256
 
 # eFootball 2026 Gaming & Graphics Acceleration
 debug.game.profile.jp.konami.pesam=2
 persist.sys.game.perf.jp.konami.pesam=1
-debug.sf.disable_backpressure=1
 debug.egl.hw=1
 persist.sys.use_dithering=1
 persist.sys.binary_xml=true
@@ -23,5 +22,4 @@ sys.use_fifo_ui=1
 # Performance & Multitasking
 ro.config.avoid_gfx_accel=false
 ro.config.low_ram=false
-ro.sys.fw.bg_apps_limit=24
-
+ro.sys.fw.bg_apps_limit=32

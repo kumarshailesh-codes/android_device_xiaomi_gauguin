@@ -1,8 +1,11 @@
-# b/148033913
-dontaudit fsck self:capability kill;
+# Silence harmless app checks for SELinux status
+dontaudit untrusted_app_all selinuxfs:file read;
 
-# b/151195350
-dontaudit linkerconfig self:capability kill;
+# Silence harmless binder transaction log read warnings during ANR collection
+dontaudit system_server binderfs_logs_transactions:file read;
 
-# b/152468658
-dontaudit vdc self:capability kill;
+# Silence harmless BPF gpu work map probe on 4.19 kernel
+dontaudit gpuservice fs_bpf:file getattr;
+
+# Silence harmless metadata dir probe by privileged apps
+dontaudit priv_app metadata_file:dir r_dir_perms;
