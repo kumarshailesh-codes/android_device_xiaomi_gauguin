@@ -50,9 +50,9 @@ BOARD_KERNEL_SEPARATED_DTBO := true
 
 BOARD_RAMDISK_USE_LZ4 := true
 
+TARGET_KERNEL_NO_GCC := true
 TARGET_KERNEL_SOURCE := kernel/xiaomi/gauguin
 TARGET_KERNEL_CONFIG := vendor/lito-perf_defconfig vendor/xiaomi/gauguin.config
-TARGET_KERNEL_CLANG_VERSION := r563880c
 
 # Platform
 TARGET_BOARD_PLATFORM := lito
@@ -151,7 +151,6 @@ VENDOR_SECURITY_PATCH := 2023-06-01
 
 # SELinux
 include device/qcom/sepolicy_vndr/SEPolicy.mk
--include device/lineage/sepolicy/libion/sepolicy.mk
 include device/lineage/sepolicy/libperfmgr/sepolicy.mk
 
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
