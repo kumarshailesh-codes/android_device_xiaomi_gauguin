@@ -58,3 +58,4 @@ $(call inherit-product, vendor/bcr/bcr.mk)
 # Gallery
 PRODUCT_PACKAGES += \
     PhotonGallery
+TARGET_DISABLE_EPPE := true
