@@ -12,10 +12,10 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 $(call inherit-product, device/xiaomi/gauguin/device.mk)
 
 # Inherit some common infinity stuff.
-$(call inherit-product, vendor/infinity/config/common_full_phone.mk)
+$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
 # Device identifier. This must come after all inclusions.
-PRODUCT_NAME := infinity_gauguin
+PRODUCT_NAME := lineage_gauguin
 PRODUCT_DEVICE := gauguin
 PRODUCT_MODEL := Gauguin
 PRODUCT_BRAND := Xiaomi
@@ -29,15 +29,16 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="gauguin-user 12 RKQ1.200826.002 V14.0.2.0.SJSMIXM release-keys" \
     BuildFingerprint=Xiaomi/gauguin_global/gauguin:12/RKQ1.200826.002/V14.0.2.0.SJSMIXM:user/release-keys
 
-# Infinity X Maintainer
-INFINITY_MAINTAINER := "Shailesh"
-
 # GApps
 WITH_GAPPS := true
 
 # Device features
 TORCH_STR_SUPPORTED := true
 TARGET_ENABLE_BLUR := true
+TARGET_SUPPORTS_BLUR := true
+DERP_BOOTANIMATION := default
+TARGET_INCLUDE_ACCORD := true
+TARGET_FACE_UNLOCK_SUPPORTED := true
 TARGET_BUILD_DEVICE_AS_WEBCAM := true
 TARGET_INCLUDES_AUDIOFX := false
 TARGET_INCLUDES_DOLBY := true

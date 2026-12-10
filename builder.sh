@@ -143,15 +143,15 @@ log "All gauguin dependencies are ready."
 
 if [[ "$DO_BUILD" -eq 1 ]]; then
     if [[ "$DRY_RUN" -eq 1 ]]; then
-        echo "[dry-run] Would run: source build/envsetup.sh && lunch infinity_gauguin-${BUILD_VARIANT} && m bacon"
+        echo "[dry-run] Would run: source build/envsetup.sh && lunch lineage_gauguin-${BUILD_VARIANT} && m bacon"
         exit 0
     fi
-    log "Starting ROM build: infinity_gauguin-${BUILD_VARIANT}"
+    log "Starting ROM build: lineage_gauguin-${BUILD_VARIANT}"
     cd "$TOP"
     set +u
     # shellcheck disable=SC1091
     source build/envsetup.sh
-    lunch "infinity_gauguin-${BUILD_VARIANT}" || brunch gauguin
+    lunch "lineage_gauguin-${BUILD_VARIANT}" || brunch gauguin
     m bacon
     set -u
 else
@@ -160,7 +160,7 @@ else
 Next steps to build:
   cd "${TOP}"
   source build/envsetup.sh
-  lunch infinity_gauguin-${BUILD_VARIANT}   # or: brunch gauguin
+  lunch lineage_gauguin-${BUILD_VARIANT}   # or: brunch gauguin
   m bacon
 EOF
 fi
