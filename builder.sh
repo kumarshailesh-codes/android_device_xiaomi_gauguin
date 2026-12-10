@@ -3,9 +3,9 @@
 # SPDX-FileCopyrightText: The LineageOS Project
 # SPDX-License-Identifier: Apache-2.0
 #
-# All-in-one dependency setup & build helper for Xiaomi Mi 10i / Mi 10T Lite (gauguin).
+# All-in-one dependency setup helper for Xiaomi Mi 10i / Mi 10T Lite (gauguin) on AxionOS.
 # Run from ROM root OR directly from device/xiaomi/gauguin:
-#   bash device/xiaomi/gauguin/builder.sh [--shallow] [--fresh] [--build [variant]] [--dry-run]
+#   bash device/xiaomi/gauguin/builder.sh [--shallow] [--fresh] [--dry-run]
 #
 
 set -euo pipefail
@@ -22,8 +22,6 @@ fi
 
 SHALLOW=0
 FRESH=0
-DO_BUILD=0
-BUILD_VARIANT="userdebug"
 DRY_RUN=0
 
 while [[ $# -gt 0 ]]; do
@@ -40,16 +38,8 @@ while [[ $# -gt 0 ]]; do
             DRY_RUN=1
             shift
             ;;
-        --build)
-            DO_BUILD=1
-            if [[ $# -gt 1 && "${2}" != -* ]]; then
-                BUILD_VARIANT="$2"
-                shift
-            fi
-            shift
-            ;;
         -h|--help)
-            sed -n '5,10p' "${BASH_SOURCE[0]}"
+            sed -n '5,9p' "${BASH_SOURCE[0]}"
             exit 0
             ;;
         *)
@@ -110,7 +100,7 @@ sync_repo() {
 
 log "ROM Root: ${TOP}"
 
-# Device / Vendor / Kernel / Camera / Dolby / BCR dependencies
+# Device / Vendor / Kernel / Camera / Hardware / BCR dependencies (AxionOS)
 sync_repo "kernel/xiaomi/gauguin" \
     "https://github.com/kumarshailesh-codes/android_kernel_xiaomi_gauguin.git" \
     "17" 0
@@ -127,10 +117,6 @@ sync_repo "vendor/xiaomi/miuicamera-gauguin" \
     "https://github.com/kumarshailesh-codes/android_vendor_xiaomi_miuicamera-gauguin.git" \
     "main" 1
 
-sync_repo "hardware/dolby" \
-    "https://github.com/swiitch-OFF-Lab/hardware_dolby.git" \
-    "moto-A17" 0
-
 sync_repo "hardware/xiaomi" \
     "https://github.com/xiaomi-sm7225-devs/android_hardware_xiaomi.git" \
     "lineage-24.0" 0
@@ -139,28 +125,15 @@ sync_repo "vendor/bcr" \
     "https://github.com/Chaitanyakm/vendor_bcr.git" \
     "main" 0
 
-log "All gauguin dependencies are ready."
+log "All AxionOS gauguin dependencies are ready."
 
-if [[ "$DO_BUILD" -eq 1 ]]; then
-    if [[ "$DRY_RUN" -eq 1 ]]; then
-        echo "[dry-run] Would run: source build/envsetup.sh && lunch lineage_gauguin-${BUILD_VARIANT} && m bacon"
-        exit 0
-    fi
-    log "Starting ROM build: lineage_gauguin-${BUILD_VARIANT}"
-    cd "$TOP"
-    set +u
-    # shellcheck disable=SC1091
-    source build/envsetup.sh
-    lunch "lineage_gauguin-${BUILD_VARIANT}" || brunch gauguin
-    m bacon
-    set -u
-else
-    cat <<EOF
-
-Next steps to build:
-  cd "${TOP}"
-  source build/envsetup.sh
-  lunch lineage_gauguin-${BUILD_VARIANT}   # or: brunch gauguin
-  m bacon
-EOF
+if [[ "$DRY_RUN" -eq 1 ]]; then
+    echo "[dry-run] Would run: . build/envsetup.sh"
+    exit 0
 fi
+
+cd "$TOP"
+set +u
+# shellcheck disable=SC1091
+. build/envsetup.sh
+set -u
