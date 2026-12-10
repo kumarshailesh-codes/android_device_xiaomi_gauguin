@@ -58,16 +58,17 @@ sync_repo() {
     local repo_url="$2"
     local branch="$3"
     local use_lfs="${4:-0}"
+    local replace_existing="${5:-0}"
     local dest="${TOP}/${rel_path}"
 
     log "Syncing ${rel_path} (${branch}) <- ${repo_url}"
     if [[ "$DRY_RUN" -eq 1 ]]; then
-        echo "  [dry-run] dest=${dest} branch=${branch} lfs=${use_lfs} shallow=${SHALLOW} fresh=${FRESH}"
+        echo "  [dry-run] dest=${dest} branch=${branch} lfs=${use_lfs} replace=${replace_existing} shallow=${SHALLOW} fresh=${FRESH}"
         return 0
     fi
 
-    if [[ "$FRESH" -eq 1 && -d "$dest" ]]; then
-        echo "Removing existing ${rel_path} (--fresh)..."
+    if [[ ("$FRESH" -eq 1 || "$replace_existing" -eq 1) && -e "$dest" ]]; then
+        echo "Removing existing ${rel_path}..."
         rm -rf "$dest"
     fi
 
@@ -100,7 +101,7 @@ sync_repo() {
 
 log "ROM Root: ${TOP}"
 
-# Device / Vendor / Kernel / Camera / Hardware / BCR dependencies (AxionOS)
+# Device / Vendor / Kernel / Camera / Hardware / Audio / BCR dependencies (AxionOS)
 sync_repo "kernel/xiaomi/gauguin" \
     "https://github.com/kumarshailesh-codes/android_kernel_xiaomi_gauguin.git" \
     "17" 0
@@ -120,6 +121,14 @@ sync_repo "vendor/xiaomi/miuicamera-gauguin" \
 sync_repo "hardware/xiaomi" \
     "https://github.com/xiaomi-sm7225-devs/android_hardware_xiaomi.git" \
     "lineage-24.0" 0
+
+sync_repo "hardware/lineage/interfaces" \
+    "https://github.com/xiaomi-sm7225-devs/android_hardware_lineage_interfaces.git" \
+    "lineage-24.0" 0 1
+
+sync_repo "hardware/qcom-caf/sm8250/audio" \
+    "https://github.com/xiaomi-sm7225-devs/android_hardware_qcom_audio.git" \
+    "lineage-24.0-caf-sm8250" 0 1
 
 sync_repo "vendor/bcr" \
     "https://github.com/Chaitanyakm/vendor_bcr.git" \
