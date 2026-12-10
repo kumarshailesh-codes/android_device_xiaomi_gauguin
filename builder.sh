@@ -120,15 +120,15 @@ sync_repo "vendor/xiaomi/miuicamera-gauguin" \
 
 sync_repo "hardware/xiaomi" \
     "https://github.com/xiaomi-sm7225-devs/android_hardware_xiaomi.git" \
-    "lineage-24.0" 0
+    "lineage-23.2" 0
 
 sync_repo "hardware/lineage/interfaces" \
     "https://github.com/xiaomi-sm7225-devs/android_hardware_lineage_interfaces.git" \
-    "lineage-24.0" 0 1
+    "lineage-23.2" 0 1
 
 sync_repo "hardware/qcom-caf/sm8250/audio" \
     "https://github.com/xiaomi-sm7225-devs/android_hardware_qcom_audio.git" \
-    "lineage-24.0-caf-sm8250" 0 1
+    "lineage-23.2-caf-sm8250" 0 1
 
 sync_repo "vendor/bcr" \
     "https://github.com/Chaitanyakm/vendor_bcr.git" \
