@@ -11,11 +11,11 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from gauguin device
 $(call inherit-product, device/xiaomi/gauguin/device.mk)
 
-# Inherit some common infinity stuff.
-$(call inherit-product, vendor/infinity/config/common_full_phone.mk)
+# Inherit some common Lineage stuff.
+$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
 # Device identifier. This must come after all inclusions.
-PRODUCT_NAME := infinity_gauguin
+PRODUCT_NAME := lineage_gauguin
 PRODUCT_DEVICE := gauguin
 PRODUCT_MODEL := Gauguin
 PRODUCT_BRAND := Xiaomi
@@ -29,26 +29,24 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildDesc="gauguin-user 12 RKQ1.200826.002 V14.0.2.0.SJSMIXM release-keys" \
     BuildFingerprint=Xiaomi/gauguin_global/gauguin:12/RKQ1.200826.002/V14.0.2.0.SJSMIXM:user/release-keys
 
-# Infinity X Maintainer
-INFINITY_MAINTAINER := "Shailesh"
-
-# GApps
-WITH_GAPPS := true
-
-# Device features
-TORCH_STR_SUPPORTED := true
+# Lunaris-AOSP flags
+WITH_GMS := true
 TARGET_ENABLE_BLUR := true
 TARGET_BUILD_DEVICE_AS_WEBCAM := true
-TARGET_INCLUDES_AUDIOFX := false
+BYPASS_CHARGE_SUPPORTED := true
+TARGET_SUPPORTS_QUICK_TAP := true
+TARGET_OPTIMIZED_DEXOPT := true
+SURFACE_FLINGER_BOOST := true
+TARGET_SUPPORTED_REFRESH_RATES := 60,90,120
+
+# Dolby
 TARGET_INCLUDES_DOLBY := true
 TARGET_INCLUDES_DolbyVision := true
 TARGET_INCLUDES_OEM_App := true
 
+# Misc
 RELAX_USES_LIBRARY_CHECK := true
 MALLOC_SVELTE_FOR_LIBC32 := true
-BYPASS_CHARGE_SUPPORTED := true
-TARGET_SUPPORTS_QUICK_TAP := true
-TARGET_INCLUDE_GOOGLE_DIALER := false
 MAX_EGL_CACHE_KEY_SIZE := 12*1024
 MAX_EGL_CACHE_SIZE := 2048*1024
 

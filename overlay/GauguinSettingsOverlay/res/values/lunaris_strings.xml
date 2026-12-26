@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="lunaris_device_message" translatable="false">Xiaomi Mi 10i</string>
+    <string name="lunaris_processor_code_message" translatable="false">Snapdragon® 750G (SM7225)</string>
+    <string name="lunaris_battery_type_message" translatable="false">4820 mAh</string>
+    <string name="lunaris_screen_message" translatable="false">1080 × 2400, 120Hz</string>
+</resources>

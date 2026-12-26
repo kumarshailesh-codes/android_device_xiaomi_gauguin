@@ -10,4 +10,7 @@
     <!-- Should we vibrate on an icon animation of the shelf. This should only be active if the
      vibrator is capable of subtle vibrations -->
     <bool name="config_vibrateOnIconAnimation">true</bool>
+
+    <!-- Cap AOD refresh rate to 60Hz -->
+    <integer name="config_aodMaxRefreshRate">60</integer>
 </resources>

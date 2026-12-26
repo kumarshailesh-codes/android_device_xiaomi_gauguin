@@ -470,14 +470,15 @@ PRODUCT_PACKAGES += \
     firmware_wlan_mac.bin_symlink \
     firmware_WCNSS_qcom_cfg.ini_symlink
 
-# MistOS OTA overlay
-PRODUCT_PACKAGES += \
-    UpdaterResGauguininfinity
 # MiuiCamera
 $(call inherit-product-if-exists, device/xiaomi/miuicamera-gauguin/device.mk)
 
 # Xiaomi Parts (Bypass Charging Setting & Tile)
 PRODUCT_PACKAGES += XiaomiParts
+
+# SurfaceFlinger
+$(call soong_config_set,surfaceflinger,frame_rate_category_high,120)
+$(call soong_config_set,surfaceflinger,frame_rate_category_min,60)
 
 # Production optimizations
 PRODUCT_MINIMIZE_JAVA_DEBUG_INFO := true

@@ -1,4 +1,0 @@
-runtime_resource_overlay {
-    name: "UpdaterResGauguininfinity",
-    product_specific: true,
-}
